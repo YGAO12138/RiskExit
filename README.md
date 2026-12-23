@@ -1,5 +1,7 @@
 # RiskExit
 
+[![CPU tests](https://github.com/YGAO12138/RiskExit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/YGAO12138/RiskExit/actions/workflows/tests.yml)
+
 **Risk-aware early exits for face anti-spoofing and facial attribute prediction**
 
 [Yiwei Gao](https://ygao12138.github.io/) &nbsp; · &nbsp; [Quick start](#quick-start) &nbsp; · &nbsp; [Experiments](#experiments) &nbsp; · &nbsp; [Training guide](docs/training.md) &nbsp; · &nbsp; [Implementation notes](docs/implementation.md)
