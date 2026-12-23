@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 364" width="1040" height="364" role="img" aria-labelledby="title desc">
+  <title id="title">RiskExit inference path</title>
+  <desc id="desc">The face backbone processes a crop at three successive depths. A shared encoder supplies context from a low-resolution frame at stages 2 and 3. Deferred inputs get full-resolution context at stage 4. Early acceptance requires both gates, whereas early rejection requires the authentication gate alone.</desc>
+  <defs>
+    <marker id="end" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#465c74"/></marker>
+    <marker id="blue" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3972ae"/></marker>
+    <marker id="mint" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#0e796e"/></marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;font-size:17px;fill:#223952}
+      .tag{font-size:14px;letter-spacing:1.6px;font-weight:700}
+      .head{font-size:21px;font-weight:700}
+      .sub{font-size:16px;fill:#475e75}
+      .gate{font-size:17px;fill:#0c665f;font-weight:700}
+      .flow{fill:none;stroke:#465c74;stroke-width:2;marker-end:url(#end)}
+      .context{fill:none;stroke:#3972ae;stroke-width:2;marker-end:url(#blue)}
+      .exit{fill:none;stroke:#0e796e;stroke-width:2;marker-end:url(#mint)}
+    </style>
+  </defs>
+  <rect width="1040" height="364" fill="#f8fafc" rx="14"/>
+  <g text-anchor="middle">
+    <text x="105" y="47" class="tag" style="fill:#365d85">FULL FRAME</text>
+    <text x="105" y="70" class="sub">Context encoder</text>
+    <path class="context" d="M192 53H231"/>
+    <rect x="232" y="26" width="480" height="54" rx="8" fill="#e4effa" stroke="#a1bdd8"/>
+    <rect x="800" y="26" width="206" height="54" rx="8" fill="#e4effa" stroke="#a1bdd8"/>
+    <text x="472" y="59" style="fill:#204f80">112 × 112 · encoded once and reused</text>
+    <text x="903" y="59" style="fill:#204f80">224 × 224 · on demand</text>
+    <path class="context" d="M330 80V120"/><path class="context" d="M614 80V120"/><path class="context" d="M903 80V120"/>
+    <rect x="26" y="137" width="158" height="94" rx="8" fill="#fff" stroke="#bccad7"/>
+    <text x="105" y="173" class="head">Face crop</text>
+    <text x="105" y="202" class="sub">224 × 224</text>
+    <path class="flow" d="M184 184H231"/>
+    <rect x="232" y="122" width="196" height="124" rx="8" fill="white" stroke="#94a9bd"/>
+    <rect x="516" y="122" width="196" height="124" rx="8" fill="white" stroke="#94a9bd"/>
+    <rect x="800" y="122" width="206" height="124" rx="8" fill="white" stroke="#94a9bd"/>
+    <text x="330" y="155" class="head">Stage 2</text>
+    <text x="614" y="155" class="head">Stage 3</text>
+    <text x="903" y="155" class="head">Stage 4</text>
+    <text x="330" y="183" class="sub">48 + 128 features</text>
+    <text x="614" y="183" class="sub">96 + 128 features</text>
+    <text x="903" y="183" class="sub">176 + 128 features</text>
+    <text x="330" y="220" class="gate">Risk gates</text>
+    <text x="614" y="220" class="gate">Risk gates</text>
+    <text x="903" y="220" style="font-weight:700">Final decision</text>
+    <text x="472" y="169" class="sub">defer</text><text x="756" y="169" class="sub">defer</text>
+    <path class="flow" d="M428 184H515"/><path class="flow" d="M712 184H799"/>
+    <path class="exit" d="M330 246V280"/><path class="exit" d="M614 246V280"/>
+    <path class="flow" d="M903 246V280"/>
+    <text x="105" y="303" class="tag" style="fill:#0e796e">EXIT RULE</text>
+    <text x="105" y="328" class="sub">Stages 2 and 3</text>
+    <rect x="232" y="281" width="480" height="64" rx="8" fill="#e1f3ee" stroke="#91c7b9"/>
+    <text x="472" y="306" style="fill:#105f57">Reject an attack when FAS risk is low.</text>
+    <text x="472" y="330" style="fill:#105f57">Accept a live face when both risks are low.</text>
+    <rect x="800" y="281" width="206" height="64" rx="8" fill="#edf1f5" stroke="#bccad7"/>
+    <text x="903" y="319" style="font-weight:700">Always exit</text>
+  </g>
+</svg>

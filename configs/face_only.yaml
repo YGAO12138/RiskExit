@@ -1,0 +1,56 @@
+experiment:
+  name: e1_face_only_efficientformerv2_s0
+  seed: 42
+  output_dir: ./outputs
+
+data:
+  # Change this after CelebA-Spoof is extracted and audited.
+  root: ./data/CelebA-Spoof
+  train_split: train
+  test_split: test
+
+  input_size: 224
+  face_margin: 1.20
+  use_bbox: true
+
+  # CelebA-Spoof sidecar *_BB.txt annotations are commonly expressed
+  # in a 224x224 reference coordinate system. Audit before formal training.
+  bbox_reference_size: 224
+  bbox_format: xywh
+
+  dev_fraction: 0.10
+  group_aware_split: true
+  balanced_sampling: true
+
+  batch_size: 64
+  num_workers: 4
+  pin_memory: true
+
+  # Keep null for formal runs. Useful for smoke tests only.
+  max_train_samples: null
+  max_dev_samples: null
+  max_test_samples: null
+
+model:
+  backbone: efficientformerv2_s0
+  pretrained: true
+  hidden_dim: 256
+  dropout: 0.20
+
+train:
+  epochs: 20
+  warmup_epochs: 2
+  lr_backbone: 0.0001
+  lr_head: 0.001
+  weight_decay: 0.0001
+  min_lr_ratio: 0.05
+  grad_clip: 5.0
+  amp: true
+
+eval:
+  threshold_grid_size: 1001
+  subgroup_min_samples: 20
+  subgroup_columns:
+    - spoof_type
+    - illumination
+    - environment
